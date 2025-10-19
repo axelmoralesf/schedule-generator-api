@@ -10,7 +10,7 @@ client = TestClient(app)
 class TestLoginRoutes:
     """Test class for login routes"""
 
-    @patch('routes.captcha.requests.Session')
+    @patch('routes.login.requests.Session')
     def test_login_success(self, mock_session):
         """Test successful login and data extraction"""
         # Mock HTML response del login
@@ -83,7 +83,7 @@ class TestLoginRoutes:
         }
         
         # Make request
-        response = client.post("/captcha/login", json=login_data)
+        response = client.post("/login", json=login_data)
         
         # Assertions
         assert response.status_code == 200
@@ -98,17 +98,9 @@ class TestLoginRoutes:
         assert data["carrera_info"]["carreras"][0]["value"] == "A"
         assert data["carrera_info"]["carreras"][0]["text"] == "ADMINISTRACION INDUSTRIAL"
         
-        # Verify planes de estudio
-        assert len(data["carrera_info"]["planes_estudio"]) == 2
-        assert data["carrera_info"]["planes_estudio"][0]["value"] == "05"
-        assert data["carrera_info"]["planes_estudio"][0]["text"] == "Plan del 1/5/1998"
-        
-        # Verify periodos
-        assert len(data["carrera_info"]["periodos"]) == 3
-        assert data["carrera_info"]["periodos"][0]["value"] == "1"
-        assert data["carrera_info"]["periodos"][0]["text"] == "1"
+    # Note: Nested planes/periodos are now embedded per carrera/plan; high-level lists removed.
 
-    @patch('routes.captcha.requests.Session')
+    @patch('routes.login.requests.Session')
     def test_login_failed_credentials(self, mock_session):
         """Test login with wrong credentials"""
         mock_html = '''
@@ -137,7 +129,7 @@ class TestLoginRoutes:
             "cookies": {"ASP.NET_SessionId": "test"}
         }
         
-        response = client.post("/captcha/login", json=login_data)
+        response = client.post("/login", json=login_data)
         
         assert response.status_code == 200
         data = response.json()
@@ -145,7 +137,7 @@ class TestLoginRoutes:
         assert "Credenciales incorrectas" in data["message"]
         assert data["carrera_info"] is None
 
-    @patch('routes.captcha.requests.Session')
+    @patch('routes.login.requests.Session')
     def test_login_connection_error(self, mock_session):
         """Test login when there's a connection error"""
         mock_session_instance = Mock()
@@ -163,7 +155,7 @@ class TestLoginRoutes:
             "cookies": {"ASP.NET_SessionId": "test"}
         }
         
-        response = client.post("/captcha/login", json=login_data)
+        response = client.post("/login", json=login_data)
         
         assert response.status_code == 500
         assert "Error interno del servidor" in response.json()["detail"]
@@ -176,7 +168,7 @@ class TestLoginRoutes:
             # Missing password, captcha_code, hidden_fields, cookies
         }
         
-        response = client.post("/captcha/login", json=incomplete_data)
+        response = client.post("/login", json=incomplete_data)
         
         # FastAPI validation should reject this
         assert response.status_code == 422

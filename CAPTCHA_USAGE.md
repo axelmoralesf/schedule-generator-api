@@ -65,7 +65,7 @@ GET /captcha/status
 
 ### 4. Login y obtener información del mapa curricular
 ```
-POST /captcha/login
+POST /login
 ```
 
 **Cuerpo de la petición:**
@@ -252,7 +252,7 @@ async function realizarLogin(boleta, password, captchaCode) {
         cookies: captchaData.cookies
     };
     
-    const response = await fetch('http://localhost:3000/captcha/login', {
+  const response = await fetch('http://localhost:3000/login', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

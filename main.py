@@ -8,6 +8,7 @@ from routes.course import router as course_router
 from routes.teacher import router as teacher_router
 from routes.schedule import router as schedule_router
 from routes.captcha import router as captcha_router
+from routes.login import router as login_router
 from courses.domain.ports.courses_repository import CourseRepository
 from teachers.domain.ports.teachers_repository import TeacherRepository
 from teachers.infrastructure.mongo_teachers_repository import MongoTeachersRepository
@@ -53,6 +54,7 @@ app.include_router(teacher_router, tags=[Tags.teachers])
 app.include_router(course_router, tags=[Tags.courses])
 app.include_router(schedule_router, tags=[Tags.schedules])
 app.include_router(captcha_router, tags=[Tags.captcha])
+app.include_router(login_router, tags=[Tags.login])
 
 
 

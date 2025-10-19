@@ -22,7 +22,7 @@ Se ha implementado exitosamente un sistema completo de autenticación con captch
 - Verifica que el servicio del SAES esté disponible
 - Útil para diagnóstico y monitoreo
 
-#### 4. **Login y Extracción de Datos** (`POST /captcha/login`) 🆕
+#### 4. **Login y Extracción de Datos** (`POST /login`) 🆕
 - Realiza el login al SAES usando:
   - Número de boleta (11 dígitos)
   - Contraseña
@@ -42,7 +42,7 @@ Se ha implementado exitosamente un sistema completo de autenticación con captch
 ```
 schedule-generator-api/
 ├── routes/
-│   └── captcha.py                    # ✅ Agregado endpoint POST /captcha/login
+│   └── login.py                      # ✅ Agregado endpoint POST /login
 ├── schemas/
 │   └── captcha.py                    # ✅ Agregados modelos: LoginRequest, LoginResponse, SelectOption, CarreraInfo
 ├── tests/
@@ -61,7 +61,7 @@ sequenceDiagram
     API-->>Frontend: {session_id, imagen base64, cookies, hidden_fields}
     Frontend->>Usuario: Mostrar captcha
     Usuario->>Frontend: Ingresar boleta, password, captcha
-    Frontend->>API: POST /captcha/login
+  Frontend->>API: POST /login
     API->>SAES: POST login con credenciales
     SAES-->>API: Redirección a página principal
     API->>SAES: GET mapa_curricular.aspx
@@ -139,7 +139,7 @@ curl http://localhost:3000/captcha/status
 curl http://localhost:3000/captcha
 
 # 2. Realizar login (usar datos reales del paso 1)
-curl -X POST http://localhost:3000/captcha/login \
+curl -X POST http://localhost:3000/login \
   -H "Content-Type: application/json" \
   -d '{
     "session_id": "uuid-del-paso-1",

@@ -5,3 +5,4 @@ class Tags(str, Enum):
   schedules = 'Schedules'
   teachers = 'Teachers'
   captcha = 'Captcha'
+  login = 'Login'
