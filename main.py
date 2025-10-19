@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from routes.course import router as course_router
 from routes.teacher import router as teacher_router
 from routes.schedule import router as schedule_router
+from routes.captcha import router as captcha_router
 from courses.domain.ports.courses_repository import CourseRepository
 from teachers.domain.ports.teachers_repository import TeacherRepository
 from teachers.infrastructure.mongo_teachers_repository import MongoTeachersRepository
@@ -21,11 +22,11 @@ app.version = '0.0.1'
 @app.on_event('startup')
 def startup_db_clients():
 
-  app.teachers: TeacherRepository = MongoTeachersRepository()
+  app.teachers = MongoTeachersRepository()
   
   app.teachers.connect()
   
-  app.courses: CourseRepository = MongoCourseRepository()
+  app.courses = MongoCourseRepository()
   
   app.courses.connect()
   
@@ -51,6 +52,7 @@ app.add_middleware(
 app.include_router(teacher_router, tags=[Tags.teachers])
 app.include_router(course_router, tags=[Tags.courses])
 app.include_router(schedule_router, tags=[Tags.schedules])
+app.include_router(captcha_router, tags=[Tags.captcha])
 
 
 
